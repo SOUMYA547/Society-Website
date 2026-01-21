@@ -1,6 +1,8 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { MagneticButton } from "@/components/MagneticButton";
+import { RippleEffect } from "@/components/RippleEffect";
 
 const ChangingTagline = () => {
   const taglines = [
@@ -244,23 +246,20 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.8 }}
             >
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0 20px 40px rgba(143, 29, 180, 0.4)",
-                }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  window.scrollTo({
-                    top: document.body.scrollHeight,
-                    behavior: "smooth",
-                  });
-                }}
-                className="group relative px-8 py-4 sm:px-10 sm:py-5 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full text-lg sm:text-xl font-semibold bruno-ace-regular overflow-hidden shadow-2xl"
-              >
-                <span className="relative z-10">JOIN OUR MISSION</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-700 to-pink-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </motion.button>
+              <RippleEffect>
+                <MagneticButton
+                  onClick={() => {
+                    window.scrollTo({
+                      top: document.body.scrollHeight,
+                      behavior: "smooth",
+                    });
+                  }}
+                  className="group relative px-8 py-4 sm:px-10 sm:py-5 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full text-lg sm:text-xl font-semibold bruno-ace-regular overflow-hidden shadow-2xl cursor-pointer"
+                >
+                  <span className="relative z-10">JOIN OUR MISSION</span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-700 to-pink-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </MagneticButton>
+              </RippleEffect>
             </motion.div>
           </motion.div>
         </div>
